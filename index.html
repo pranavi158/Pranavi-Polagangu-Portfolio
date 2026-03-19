@@ -7,6 +7,13 @@
 
     <!-- CSS LINK -->
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pastel-theme.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- React and Babel CDNs -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
 </head>
 <body>
     <header>
@@ -14,9 +21,10 @@
         <nav>
             <a href="#home">Home</a>
             <a href="#about">About</a>
+            <a href="#skills">Skills</a>
             <a href="#experience">Experience</a>
-            <a href="#work">Work</a>
-            <a href="#contact">Contact</a>
+            <a href="#work">Projects</a>
+            <a href="#work">Contact</a>
         </nav>
     </header>
 
@@ -24,14 +32,14 @@
     <section id="home" class="hero">
         <div class="image-container">
             <div class="profile-image">
-                <img src="images/profile.png" alt="Profile Picture">
+                <img src="images/me.png" alt="Profile Picture">
             </div>
         </div>
         <div class="hero-content">
             <div>Hey Everyone!</div>
             <br>
             <h1>I'm Pranavi Polagangu.</h1>
-            <p class="hero-text">A Pre-Final Year BTech CSE student at Vellore Institute of Technology, Amaravati.</p>
+            <p class="hero-text">A Pre-Final Year BTech CSE student at Vellore Institute of Technology, Amaravati also pursuing a BS Degree from IIT Madras in Data Science and Applications</p>
             <a href="#work" class="cta-button">See My Works</a>
         </div>
     </section>
@@ -40,32 +48,17 @@
     <section id="skills" class="skills-section">
         <div class="skills-title">
             <div class="section-badge">MY SKILLS</div>
-            <!-- <h2>Things I swear I can do (and sometimes even well).</h2> -->
         </div>
-        <div class="skills-grid">
-            <div class="skill-card">
-                <h3>Languages</h3>
-                <p>Java   |   Python</p>
-            </div>
-            <div class="skill-card">
-                <h3>Frontend</h3>
-                <p>HTML | CSS | JavaScript | React | Figma | Java Swing</p>
-            </div>
-            <div class="skill-card">
-                <h3>Backend</h3>
-                <p>Django | Node.js | Express.js</p>
-            </div>
-            <div class="skill-card">
-                <h3>Database and Cloud</h3>
-                <p>MongoDB | MySQL  |  AWS | Azure</p>
-            </div>
-        </div>
+
+        <!-- React Mount Point for Stacked Skills -->
+        <div id="react-skills-root"></div>
+
     </section>
 
     <!-- ABOUT SECTION -->
     <section id="about" class="about-section">
         <div class="about-image">
-             <img src="images/me.png" alt="Profile Picture">
+             <img src="images/profile.png" alt="Profile Picture">
         </div>
         <div class="about-content">
             <div class="section-badge">ABOUT</div>
@@ -76,18 +69,17 @@
                 <div class="education-box">
                     <h3>Vellore Institute of Technology</h3>
                     <p><strong>BTech</strong> in Computer Science Engineering 2023-2027</p>
-                    <p>CGPA : 9.06 </p>
+                    <p>CGPA : 9.07 </p>
                 </div>
 
                 <div class="education-box">
                     <h3>Indian Institute of Technology Madras</h3>
                     <p><strong>BS Degree</strong> in Data Science and Applications, 2023-Present</p>
-                    <p>CGPA : 7.71 </p>
+                    <p>CGPA : 7.50 </p>
                 </div>
             </div>
 
-            <p>I’m building my skills in Java Full-Stack alongside Python and AI, with an interest in creating user-focused solutions.</p>
-            <p>I enjoy learning through real projects and aim to contribute meaningfully to teams that value curiosity and thoughtful engineering.</p>
+            <p>I am an aspiring Full Stack developer, working on frontend and backend, with experience in building scalable applications using the MERN stack, designing RESTful APIs, managing databases, and integrating machine learning components into production-ready systems. Also engaged in research projects involving applied AI and deep learning.</p>
         </div>
     </section>
 
@@ -102,10 +94,9 @@
                 <h3>AI Intern</h3>
                 <p class="exp-company"><img src="images/infosys.png" class="exp-icon-small" alt=""><strong>Infosys Springboard 6.0</strong> — 2025 (Sep - Dec)</p>
                 <ul>
-                    <li>Developed an end-to-end AI-based Real Estate Price Prediction System achieving 99.6% accuracy.</li>
-                    <li>Enhanced the valuation model and improved overall usability with features like news updates, an EMI calculator, and a support chatbot.</li>
-                    <li>Handled integration of multiple modules to deliver a seamless user experience.</li>
-                    <li>Gained experience in team collaboration, problem-solving, time and task management, professional communication, and presentation skills.</li>
+                    <li>Worked on an AI based real estate price prediction system using XGBoost, achieving 98% prediction accuracy on validated datasets. </li>
+                    <li>Deployed a Full Stack Streamlit application enabling users to interact with backend ML services along with integrating APIs and building modules. </li>
+                    <li>Developed a Retrieval Augmented Generation (RAG) chatbot to provide domain specific and context-aware real estate guidance improving user navigation. </li>
                 </ul>
 
             </div>
@@ -144,6 +135,11 @@
                 <h3>AWS Cloud Foundations and AWS Cloud Architecture</h3>
                 <p>AWS — 2025</p>
             </div>
+
+            <div class = "cert-card">
+                <h3>AWS Solutions Architect Associate</h3>
+                <p>AWS — 2026</p>
+            </div>
         </div>
     </section>
 
@@ -155,42 +151,12 @@
             <h2>These are some of my favorite ideas that I turned into something real.</h2>
         </div>
 
-        <div class="work-grid">
-            <div class="work-card">
-                <div class="work-image">
-                    <img src="images/lms.png" alt="Project One">
-                </div>
-                <div class="work-info">
-                    <h3>Library Management System</h3>
-                    <p>Built a full-stack desktop app with role-based login, book borrowing/return, and fine tracking using DAO-patterned backend.</p>
-                    <p>Java | Java Swing | MySQL</p>
-                    <a href="https://github.com/pranavi158/LibraryManagementSystem.git" class="view-project">View Project →</a>
-                </div>
-            </div>
-            <div class="work-card">
-                <div class="work-image">
-                    <img src="images/esp.png" alt="Project One">
-                </div>
-                <div class="work-info">
-                    <h3>Employee Support System</h3>
-                    <p>Built DialogFlow + Flask chatbot to handle 20+ queries with 85% accuracy and Integrated spaCy + pyOTP, reduced HR workload 60%, improved response time 50%.</p>
-                    <p>Won the first prize in the Data Science domain in a hackathon.</p>
-                    <p>Python | Flask | DialogFlow | spaCy</p>
-                    <a href="https://github.com/pranavi158/ESP_Bot.git" class="view-project">View Project →</a>
-                </div>
-            </div>
-            <div class="work-card">
-                <div class="work-image">
-                    <img src="images/todo.png" alt="Project One">
-                </div>
-                <div class="work-info">
-                    <h3>To-Do List Application</h3>
-                    <p>A deployed To-Do app based on the Eisenhower Matrix Theory to increase efficiency of users.</p>
-                    <p>MERN Stack</p>
-                    <a href="https://precious-clafoutis-3a9635.netlify.app/" class="view-project">View Project →</a>
-                </div>
-            </div>
-        </div>
+        <!-- React Mount Point for Infinite Marquee -->
+        <div id="react-marquee-root"></div>
+
+        <!-- React Mount Point for Interactive Project Cards -->
+        <div id="react-projects-root"></div>
+
         <br>
         <br>
         <br>
@@ -206,7 +172,7 @@
                 <h3>The Paper Version Of Me</h3>
                 <p>All the serious stuff minus the design chaos.</p>
                 <br>
-                <a href="https://docs.google.com/document/d/1mgCbpTzoNr_lR5hV1JEAgT0zhNxPaf3VJhTeWuGW1TQ/edit?usp=sharing" class="cta-button">My Resume</a>
+                <a href="https://drive.google.com/file/d/1jlvdXksyaUfgbqDKdJkOSozZqWI1NyGY/view?usp=sharing">My Resume</a>
             </div>
 
             <!-- Contact Box -->
@@ -228,12 +194,12 @@
                     <span class="icon-img"><img src="images/mail.png" alt="Mail"></span>
                     <div>
                         <h4>Email</h4>
-                        <p><a href="mailto:pranavi.23bce7188@vitapstudent.ac.in">pranavi.23bce7188@vitapstudent.ac.in</a></p>
+                        <p><a href="mailto:[ppranavi0805@gmail.com]">ppranavi0805@gmail.com</a></p>
                     </div>
                 </div>
 
                 <div class="contact-field">
-                    <a href="https://linkedin.com/in/yourprofile" target="_blank" class="icon-img">
+                    <a href="https://www.linkedin.com/in/pranavipolagangu" target="_blank" class="icon-img">
                         <img src="images/linkedin.png" alt="LinkedIn">
                     </a>
                     <div>
@@ -242,7 +208,7 @@
                 </div>
 
                 <div class="contact-field">
-                    <a href="https://github.com/yourgithub" target="_blank" class="icon-img">
+                    <a href="https://github.com/pranavi158" target="_blank" class="icon-img">
                         <img src="images/github.png" alt="GitHub">
                     </a>
                     <div>
@@ -258,8 +224,218 @@
     <!-- JS LINK -->
     <script src="script.js"></script>
 
+    <!-- React JSX Components (Inlined to avoid CORS on file:// protocol) -->
+    <script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+// 1. Infinite Marquee Component
+const InfiniteMarquee = () => {
+    return (
+        <div className="marquee-container">
+            <div className="marquee-content">
+                <span>MERN Stack</span>
+                <span className="star">✦</span>
+                <span>Backend Systems</span>
+                <span className="star">✦</span>
+                <span>REST API</span>
+                <span className="star">✦</span>
+                <span>AI</span>
+                <span className="star">✦</span>
+                <span>Machine Learning</span>
+                <span className="star">✦</span>
+                <span>Java + OOP Systems</span>
+                <span className="star">✦</span>
+                <span>SQL & NoSQL Databases</span>
+                <span className="star">✦</span>
+                <span>Cloud Fundamentals</span>
+                <span className="star">✦</span>
+
+                {/* loop repeat */}
+                <span>MERN Stack</span>
+                <span className="star">✦</span>
+                <span>Backend Systems</span>
+                <span className="star">✦</span>
+                <span>REST API</span>
+                <span className="star">✦</span>
+                <span>AI</span>
+                <span className="star">✦</span>
+                <span>Machine Learning</span>
+                <span className="star">✦</span>
+                <span>Java + OOP Systems</span>
+                <span className="star">✦</span>
+                <span>SQL & NoSQL Databases</span>
+                <span className="star">✦</span>
+                <span>Cloud Fundamentals</span>
+                <span className="star">✦</span>
+            </div>
+        </div>
+    );
+};
+
+// 2. Stacked Skill Cards Component
+const StackedSkills = () => {
+    const skills = [
+        { title: "Languages", items: ["Java", "Python", "Javascript", "C++"] },
+        { title: "Backend & Frontend", items: ["HTML", "CSS", "JavaScript", "Figma", "React.js", "Node.js", "Express.js"]},
+        { title: "Database Tools", items: ["MongoDB", "MySQL", "SQLite"] },
+        { title: "Foundations & Practices", items: ["OOPs", "Data Structures", "DBMS", "API Design", "Testing"] },
+        { title: "Soft Skills", items: ["Problem Solving Skills", "Organizational Skills", "Analytical Thinking", "Verbal Communication Skills", "Adaptability"] }
+    ];
+
+    return (
+        <div className="stacked-skills-container">
+            {skills.map((skill, index) => (
+                <div 
+                    key={index} 
+                    className="skill-stack-card"
+                    style={{ 
+                        top: `${index * 25}px`, 
+                        transform: `scale(${1 - (skills.length - 1 - index) * 0.05})`,
+                        zIndex: index
+                    }}
+                >
+                    <h3>{skill.title}</h3>
+                    <ul>
+                        {skill.items.map((item, i) => (
+                            <li key={i}><span className="sparkle">✧</span> {item}</li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
+            <div className="stacked-skills-placeholder" style={{ height: `${skills.length * 25 + 200}px` }}></div>
+        </div>
+    );
+};
+
+// 3. Project Cards with Tilt & Scroll Reveal
+const ProjectCard = ({ project }) => {
+    const cardRef = useRef(null);
+    const [isVisible, setIsVisible] = useState(false);
+    
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setIsVisible(true);
+                    observer.disconnect();
+                }
+            },
+            { threshold: 0.1 }
+        );
+        
+        if (cardRef.current) {
+            observer.observe(cardRef.current);
+        }
+        return () => observer.disconnect();
+    }, []);
+
+    const handleMouseMove = (e) => {
+        const card = cardRef.current;
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        // Calculate rotation based on cursor position
+        const rotateX = ((y - centerY) / centerY) * -8;
+        const rotateY = ((x - centerX) / centerX) * 8;
+        
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+    };
+
+    const handleMouseLeave = () => {
+        const card = cardRef.current;
+        // Reset transform
+        card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+    };
+
+    return (
+        <div 
+            ref={cardRef}
+            className={`react-work-card ${isVisible ? 'reveal-visible' : 'reveal-hidden'}`}
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+        >
+            <div className="work-image">
+                <img src={project.image} alt={project.title} />
+            </div>
+            <div className="work-info">
+                <h3>{project.title}</h3>
+                <p>{project.desc}</p>
+                <p className="tech-stack">{project.tech}</p>
+                <a href={project.link} className="view-project">View Project →</a>
+            </div>
+        </div>
+    );
+};
+
+const ProjectsLayout = () => {
+    const projects = [
+        {
+            title: "Cultural Heritage Preservation & Intergenerational Knowledge Transfer",
+            desc: "Implemented voice command functionality using the Web Speech API to enable hands-free navigation and improve accessibility, designing intuitive interaction flows for seamless user experience.Integrated an AI-powered (RAG-based) chatbot to assist users with contextual queries, enabling intelligent content exploration through retrieval-driven responses and structured knowledge integration.",
+            tech: "React.js | Next.js | Node.js | Express.js | MongoDB | TypeScript",
+            image: "images/lms.png",
+            link: "https://github.com/pranavi158/Cultural_Heritage.git"
+        },
+        {
+            title: "Employee Support System",
+            desc: "Built DialogFlow + Flask chatbot to handle 20+ queries with 85% accuracy and Integrated spaCy + pyOTP, reduced HR workload 60%, improved response time 50%. Won the first prize in the Data Science domain in a hackathon.",
+            tech: "Python | Flask | DialogFlow | spaCy",
+            image: "images/esp.png",
+            link: "https://github.com/pranavi158/ESP_Bot.git"
+        },
+        {
+            title: "Task Management Web Application",
+            desc: "Built a full-stack MERN application with user modules and REST APIs, enabling secure authentication and smooth data management through a React interface. Implemented JWT-based authentication and MongoDB CRUD operations with delete and restore support, improving data safety and preventing data loss across user records.",
+            tech: "React.js | Node.js | Express.js | MongoDB | JWT Authentication",
+            image: "images/todo.png",
+            link: "https://to-do-list-app-ten-iota.vercel.app/"
+        }
+    ];
+
+    return (
+        <div className="work-grid">
+            {projects.map((proj, idx) => (
+                <ProjectCard key={idx} project={proj} />
+            ))}
+        </div>
+    );
+};
+
+// Ensure DOM is ready before injecting React elements
+const renderReact = () => {
+    const marqueeRoot = document.getElementById('react-marquee-root');
+    if (marqueeRoot) {
+        const root = ReactDOM.createRoot(marqueeRoot);
+        root.render(<InfiniteMarquee />);
+    }
+
+    const skillsRoot = document.getElementById('react-skills-root');
+    if (skillsRoot) {
+        const root = ReactDOM.createRoot(skillsRoot);
+        root.render(<StackedSkills />);
+    }
+
+    const projectsRoot = document.getElementById('react-projects-root');
+    if (projectsRoot) {
+        const root = ReactDOM.createRoot(projectsRoot);
+        root.render(<ProjectsLayout />);
+    }
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderReact);
+} else {
+    // Babel might execute this after DOM is already interactive/complete
+    renderReact();
+}
+    </script>
+
     <footer class="footer">
-        <p>© 2025 Pranavi Polagangu Portfolio. Designed with intention and way too much caffeine.</p>
+        <p>© 2025 Pranavi Polagangu Portfolio. Designed with intention and caffeine.</p>
     </footer>
 
 </body>

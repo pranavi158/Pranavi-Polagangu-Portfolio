@@ -57,11 +57,16 @@ nav a.active {
     flex-shrink: 0;
 }
 
-
 .profile-image {
-    width: 350px;
-    height: 400px;
+    width: 400px;
+    height: 450px;
+    background: #ddd;
+    border-radius: 30px;
     overflow: hidden;
+    flex-shrink: 0;
+    border: #111;
+    border-style: solid;
+    border-width: 2px;
 }
 
 .profile-image img {
@@ -180,15 +185,9 @@ h2 {
 }
 
 .about-image {
-    width: 400px;
-    height: 450px;
-    background: #ddd;
-    border-radius: 30px;
+    width: 350px;
+    height: 400px;
     overflow: hidden;
-    flex-shrink: 0;
-    border: #111;
-    border-style: solid;
-    border-width: 2px;
 }
 
 .about-image img {
