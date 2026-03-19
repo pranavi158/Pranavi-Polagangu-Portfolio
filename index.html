@@ -151,8 +151,7 @@
             <h2>These are some of my favorite ideas that I turned into something real.</h2>
         </div>
 
-        <!-- React Mount Point for Infinite Marquee -->
-        <div id="react-marquee-root"></div>
+
 
         <!-- React Mount Point for Interactive Project Cards -->
         <div id="react-projects-root"></div>
@@ -172,7 +171,9 @@
                 <h3>The Paper Version Of Me</h3>
                 <p>All the serious stuff minus the design chaos.</p>
                 <br>
-                <a href="https://drive.google.com/file/d/1jlvdXksyaUfgbqDKdJkOSozZqWI1NyGY/view?usp=sharing">My Resume</a>
+                <a href="https://drive.google.com/file/d/1jlvdXksyaUfgbqDKdJkOSozZqWI1NyGY/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cta-button">
+                    View My Resume (PDF)
+                </a>
             </div>
 
             <!-- Contact Box -->
@@ -228,49 +229,7 @@
     <script type="text/babel">
 const { useState, useEffect, useRef } = React;
 
-// 1. Infinite Marquee Component
-const InfiniteMarquee = () => {
-    return (
-        <div className="marquee-container">
-            <div className="marquee-content">
-                <span>MERN Stack</span>
-                <span className="star">✦</span>
-                <span>Backend Systems</span>
-                <span className="star">✦</span>
-                <span>REST API</span>
-                <span className="star">✦</span>
-                <span>AI</span>
-                <span className="star">✦</span>
-                <span>Machine Learning</span>
-                <span className="star">✦</span>
-                <span>Java + OOP Systems</span>
-                <span className="star">✦</span>
-                <span>SQL & NoSQL Databases</span>
-                <span className="star">✦</span>
-                <span>Cloud Fundamentals</span>
-                <span className="star">✦</span>
 
-                {/* loop repeat */}
-                <span>MERN Stack</span>
-                <span className="star">✦</span>
-                <span>Backend Systems</span>
-                <span className="star">✦</span>
-                <span>REST API</span>
-                <span className="star">✦</span>
-                <span>AI</span>
-                <span className="star">✦</span>
-                <span>Machine Learning</span>
-                <span className="star">✦</span>
-                <span>Java + OOP Systems</span>
-                <span className="star">✦</span>
-                <span>SQL & NoSQL Databases</span>
-                <span className="star">✦</span>
-                <span>Cloud Fundamentals</span>
-                <span className="star">✦</span>
-            </div>
-        </div>
-    );
-};
 
 // 2. Stacked Skill Cards Component
 const StackedSkills = () => {
@@ -407,11 +366,7 @@ const ProjectsLayout = () => {
 
 // Ensure DOM is ready before injecting React elements
 const renderReact = () => {
-    const marqueeRoot = document.getElementById('react-marquee-root');
-    if (marqueeRoot) {
-        const root = ReactDOM.createRoot(marqueeRoot);
-        root.render(<InfiniteMarquee />);
-    }
+
 
     const skillsRoot = document.getElementById('react-skills-root');
     if (skillsRoot) {
